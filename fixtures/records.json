@@ -1,0 +1,179 @@
+{
+  "policy": {
+    "minCutsPerBand": 2,
+    "minCrossWidth": 92,
+    "maxCarryFraction": 0.04,
+    "deadline": 61,
+    "boxes": {
+      "s1": 550,
+      "s2": 300
+    }
+  },
+  "flow": {
+    "washTicks": 8,
+    "slowTicks": 14,
+    "fastTicks": 6,
+    "lotEdge": [
+      27,
+      30
+    ],
+    "profile": [
+      0.18,
+      0.51,
+      0.31
+    ]
+  },
+  "lots": {
+    "K": [
+      "tail",
+      "middle"
+    ],
+    "N": [
+      "head",
+      "middle"
+    ]
+  },
+  "events": [
+    {
+      "device": "cutter",
+      "kind": "cross",
+      "id": "k1",
+      "start": [
+        2,
+        19
+      ],
+      "end": [
+        97,
+        24
+      ]
+    },
+    {
+      "device": "sampler",
+      "kind": "drop",
+      "cut": "k1",
+      "box": "s1",
+      "tick": 25,
+      "net": 310
+    },
+    {
+      "device": "cutter",
+      "kind": "cross",
+      "id": "n1",
+      "start": [
+        23,
+        26
+      ],
+      "end": [
+        98,
+        33
+      ]
+    },
+    {
+      "device": "chute",
+      "kind": "wash",
+      "tick": 34,
+      "box": "s1",
+      "carryUpper": 25
+    },
+    {
+      "device": "sampler",
+      "kind": "scan",
+      "tick": 35,
+      "box": "s1",
+      "lot": "N"
+    },
+    {
+      "device": "sampler",
+      "kind": "drop",
+      "cut": "n1",
+      "box": "s1",
+      "tick": 36,
+      "net": 165
+    },
+    {
+      "device": "sampler",
+      "kind": "sealed",
+      "box": "s1",
+      "tick": 38,
+      "seal": "S17"
+    },
+    {
+      "device": "reader",
+      "kind": "quick",
+      "seal": "S17",
+      "tick": 43,
+      "heat": 20.1
+    },
+    {
+      "device": "water",
+      "kind": "lab",
+      "seal": "S17",
+      "tick": 56,
+      "water": [
+        0.13,
+        0.16
+      ]
+    },
+    {
+      "device": "sampler",
+      "kind": "liner",
+      "tick": 45,
+      "box": "s2",
+      "empty": true
+    },
+    {
+      "device": "belt",
+      "kind": "weigh",
+      "tick": 39,
+      "lot": "N",
+      "band": "head",
+      "mass": [
+        0.9,
+        1.1
+      ]
+    },
+    {
+      "device": "cutter",
+      "kind": "cross",
+      "id": "k0",
+      "start": [
+        0,
+        8
+      ],
+      "end": [
+        100,
+        13
+      ]
+    },
+    {
+      "device": "sampler",
+      "kind": "drop",
+      "cut": "k0",
+      "box": "s1",
+      "tick": 14,
+      "net": 115
+    },
+    {
+      "device": "belt",
+      "kind": "weigh",
+      "tick": 18,
+      "lot": "K",
+      "band": "tail",
+      "mass": [
+        1.7,
+        2.1
+      ]
+    },
+    {
+      "device": "belt",
+      "kind": "weigh",
+      "tick": 57,
+      "lot": "N",
+      "band": "middle",
+      "mass": [
+        2.6,
+        3.1
+      ]
+    }
+  ]
+}
